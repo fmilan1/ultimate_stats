@@ -1,4 +1,4 @@
-import { arrayRemove, arrayUnion, collection, deleteDoc, doc, DocumentReference, getDoc, getDocs, onSnapshot, setDoc, updateDoc } from "firebase/firestore";
+import { arrayRemove, arrayUnion, collection, deleteDoc, doc, DocumentReference, getDoc, getDocs, onSnapshot, query, setDoc, updateDoc, where } from "firebase/firestore";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router"
 import { db } from "../firebase";
@@ -70,7 +70,7 @@ export const TeamScreen = () => {
         }
 
         if (userContext?.user?.uid) {
-            const unsubscribeCompetitions = onSnapshot(collection(db, 'users', userContext?.user?.uid, 'teams', team?.id ?? teamID, 'competitions'), snapshot => {
+            const unsubscribeCompetitions = onSnapshot(collection(db, 'teams', team?.id ?? teamID, 'competitions'), snapshot => {
                 setCompetitions(snapshot.docs.map(c => ({
                     id: c.id,
                     name: c.get('name'),
@@ -97,7 +97,7 @@ export const TeamScreen = () => {
         }
 
         if (userContext?.user?.uid && competitions.length > 0 && selectedCompetitionIdx !== -1 && selectedCompetitionIdx !== undefined) {
-            const unsubscribeStats = onSnapshot(collection(db, 'users', userContext?.user?.uid, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id, 'stats'), snapshot => {
+            const unsubscribeStats = onSnapshot(collection(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id, 'stats'), snapshot => {
                 setStats(snapshot.docs.map(s => ({
                     id: s.id,
                     opponent: s.get('opponent'),
@@ -142,7 +142,7 @@ export const TeamScreen = () => {
 
     useEffect(() => {
         if (newCompetitionName) {
-            setSelectedCompetitionIdx(competitions.findIndex(c => c.name === newCompetitionName) ?? '-1');
+            setSelectedCompetitionIdx(competitions.findIndex(c => c.name === newCompetitionName) ?? -1);
             setNewCompetitionName('');
         }
 
@@ -177,11 +177,11 @@ export const TeamScreen = () => {
                         <option key={index} value={index}>{c.name}</option>
                     ))}
                 </select>
-                {selectedCompetitionIdx !== -1 &&
+                {selectedCompetitionIdx !== undefined && selectedCompetitionIdx !== -1 &&
                     <button
                         className="danger"
                         onClick={() => {
-                            deleteDoc(doc(db, 'users', userContext?.user?.uid, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
+                            deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
                             setSelectedCompetitionIdx(-1);
                         }}
                     >Törlés</button>
@@ -195,7 +195,7 @@ export const TeamScreen = () => {
                         e.preventDefault();
                         if (userContext?.user?.uid) {
                             const compUID = uid();
-                            const newCompDoc = doc(db, 'users', userContext.user.uid, 'teams', team.id, 'competitions', compUID);
+                            const newCompDoc = doc(db, 'teams', team.id, 'competitions', compUID);
                             let newComp = {
                                 id: compUID,
                                 name: newCompetitionName,
@@ -233,7 +233,7 @@ export const TeamScreen = () => {
                                 onSubmit={(e) => {
                                     e.preventDefault();
                                     if (userContext?.user?.uid) {
-                                        updateDoc(doc(db, 'users', userContext?.user?.uid, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id), {
+                                        updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id), {
                                             players: arrayUnion({ number: newNumber, name: newPlayerName }),
                                         });
                                     }
@@ -277,11 +277,11 @@ export const TeamScreen = () => {
             >
                 {competitions[selectedCompetitionIdx]?.players?.sort((a, b) => a.number - b.number)?.map((p, index) => (
                     <div
-                        className="card playercard"
+                        className={`card playercard ${addNewPlayer ? 'delete' : ''}`}
                         key={index}
                         onClick={() => {
                             if (addNewPlayer && userContext?.user?.uid) {
-                                updateDoc(doc(db, 'users', userContext?.user?.uid, 'teams', team.id, 'competitions', selectedCompetition?.id ?? '-1'), {
+                                updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id ?? '-1'), {
                                     players: arrayRemove({ number: p.number, name: p.name })
                                 });
                             }
@@ -318,7 +318,7 @@ export const TeamScreen = () => {
                                     if (doGender) {
                                         newObj['isDOWstart'] = selectedDOW ? true : false;
                                     }
-                                    setDoc(doc(db, 'users', userContext.user.uid, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id, 'stats', newUID), newObj);
+                                    setDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id, 'stats', newUID), newObj);
                                     navigate(`/stat?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx]?.id}&statID=${newUID}`, { state: { stat: newObj, team: team, competitionId: competitions[selectedCompetitionIdx]?.id, players: competitions[selectedCompetitionIdx]?.players } })
                                 }
                             }}

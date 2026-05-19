@@ -20,6 +20,7 @@ export const LoginScreen = () => {
                             if (additionalInfo?.isNewUser) {
                                 setDoc(userDoc, {
                                     id: result.user.uid,
+                                    email: result.user.email,
                                 });
                             }
                         })

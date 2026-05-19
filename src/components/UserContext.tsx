@@ -1,7 +1,7 @@
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth, db } from "../firebase";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { LoginScreen } from "../screens/Login";
 import { LoadingScreen } from "../screens/Loading";
 
@@ -34,8 +34,14 @@ export const UserProvider = (props: { children?: any }) => {
             }
             setLoading(false);
 
-            const unsubscribeTeams = onSnapshot(collection(db, 'users', authenticatedUser?.uid ?? '', 'teams'), snapshot => {
-                setTeams(snapshot.docs.map(d => ({ id: d.id, name: d.get('name') })))
+
+            const q = query(collection(db, 'teams'), where('members', 'array-contains', authenticatedUser.uid));
+
+            const unsubscribeTeams = onSnapshot(q, snapshot => {
+                setTeams(snapshot.docs.map(d => ({
+                    id: d.id,
+                    name: d.get('name'),
+                })));
             });
 
             return () => {

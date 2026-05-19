@@ -6,7 +6,6 @@ import { db } from "../firebase";
 import { type Team, UserContext } from "../components/UserContext";
 import DOM from '../assets/DOM.svg?react';
 import DOW from '../assets/DOW.svg?react';
-import Assist from '../assets/assist.svg?react';
 
 export const StatScreen = () => {
 
@@ -34,13 +33,13 @@ export const StatScreen = () => {
                 const teamID = searchParams.get('teamID')
                 const competitionID = searchParams.get('competitionID');
                 if (userContext?.user && teamID && competitionID) {
-                    const teamSnap = await getDoc(doc(db, 'users', userContext?.user?.uid, 'teams', teamID));
+                    const teamSnap = await getDoc(doc(db, 'teams', teamID));
                     setTeam({
                         id: teamSnap.id,
                         name: teamSnap.get('name'),
                     });
 
-                    const competitionSnap = await getDoc(doc(db, 'users', userContext?.user?.uid, 'teams', teamID, 'competitions', competitionID));
+                    const competitionSnap = await getDoc(doc(db, teamSnap.ref.path, 'competitions', competitionID));
                     setPlayers(competitionSnap.get('players').sort((a, b) => a.name.localeCompare(b.name)));
                 }
             }
@@ -48,7 +47,7 @@ export const StatScreen = () => {
                 fetch();
             }
 
-            const unsubscribeDB = onSnapshot(doc(db, 'users', userContext.user.uid, 'teams', state?.team?.id ?? searchParams.get('teamID'), 'competitions', state?.competitionId ?? searchParams.get('competitionID'), 'stats', state?.stat?.id ?? searchParams.get('statID')), snapshot => {
+            const unsubscribeDB = onSnapshot(doc(db, 'teams', state?.team?.id ?? searchParams.get('teamID'), 'competitions', state?.competitionId ?? searchParams.get('competitionID'), 'stats', state?.stat?.id ?? searchParams.get('statID')), snapshot => {
                 setStat({
                     id: snapshot.id,
                     scorers: snapshot.get('scorers'),
@@ -120,10 +119,11 @@ export const StatScreen = () => {
                     <div>
                         {!stat.ended &&
                             <button
+                                className="danger"
                                 onClick={() => {
                                     const competitionID = searchParams.get('competitionID');
                                     if (userContext?.user && competitionID) {
-                                        updateDoc(doc(db, 'users', userContext.user.uid, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
+                                        updateDoc(doc(db, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
                                             ended: true,
                                         });
                                     }
@@ -131,19 +131,20 @@ export const StatScreen = () => {
                                 }}
                             >Mérkőzés lezárása</button>
                         }
-                        <button className="close-btn"
+                        <button className="close-btn danger"
                             onClick={() => setShowTable(false)}
                         >Bezárás</button>
                     </div>
                     <Table />
                     {(!stat.ended && stat.scorers?.length > 0) &&
                         <button
+                            className="danger"
                             onClick={() => {
                                 const competitionID = searchParams.get('competitionID');
                                 if (userContext?.user?.uid && competitionID) {
                                     let tmp = stat.scorers ?? [];
                                     tmp.pop();
-                                    updateDoc(doc(db, 'users', userContext.user.uid, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
+                                    updateDoc(doc(db, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
                                         scorers: tmp,
                                     });
                                 }
@@ -250,7 +251,7 @@ export const StatScreen = () => {
                                                         assist,
                                                         goal,
                                                     });
-                                                    updateDoc(doc(db, 'users', userContext.user.uid, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
+                                                    updateDoc(doc(db, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
                                                         scorers: tmp,
                                                         modified: Date.now(),
                                                     });

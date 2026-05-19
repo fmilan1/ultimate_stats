@@ -4,7 +4,7 @@ import { useLocation } from "react-router";
 export const PlayerScreen = () => {
     const { state } = useLocation();
     const [player, _setPlayer] = useState<{ name: string, number: number }>(state.player)
-    const [stats, _setStat] = useState<[{ opponent: string, scorers: [{ assist: number, goal: number }] }]>(state.stats);
+    const [stats, _setStat] = useState<[{ opponent: string, scorers: [{ assist: number, goal: number, opponentScore: boolean }] }]>(state.stats);
 
     return (
         <div

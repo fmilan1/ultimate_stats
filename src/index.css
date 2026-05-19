@@ -1,0 +1,550 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+:root {
+    /*
+        blush rose: E0607E
+        rosewood: CA054D
+    */
+    --bg: #3C3744;
+    --card-bg: #4E4955;
+    --card-border: #5E5A64;
+    --text-main: white;
+    --primary: #0ACDFF;
+    --primary-glow: #35BCCD;
+    --box-shadow: 0 0 10px 1px;
+    --danger: #F21B3F;
+    --green: lightgreen;
+    --element-height: 50px;
+    --pink: #FA198B;
+}
+
+::-webkit-scrollbar {
+    /* width: 10px; */
+    width: 0;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Outfit';
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    margin-inline: 10px;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+}
+
+svg {
+    width: var(--element-height);
+    height: var(--element-height);
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+select {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+button,
+select,
+input {
+    cursor: pointer;
+    background-color: var(--primary);
+    color: var(--text-main);
+    height: 35px;
+    font-size: 1rem;
+    padding-inline: 10px;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    transition: 0.2s;
+    --color: var(--primary);
+}
+
+input {
+    background-color: var(--card-bg);
+    border: 2px solid var(--primary);
+}
+
+input:focus,
+select:focus,
+button {
+    outline: none;
+}
+
+input:focus {
+    box-shadow: var(--box-shadow) var(--color);
+}
+
+:disabled {
+    background-color: var(--card-bg);
+    color: var(--bg);
+}
+
+.danger {
+    background-color: var(--danger);
+    --color: var(--danger);
+}
+
+.competition-select-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.new-team-form-container {
+    display: flex;
+    gap: 10px;
+}
+
+.card {
+    width: 100%;
+    font-weight: 800;
+    background-color: var(--card-bg);
+    border: 2px solid var(--card-border);
+    min-height: var(--element-height);
+    padding-left: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+}
+
+.selected {
+    /* border-color: var(--primary); */
+    /* box-shadow: var(--box-shadow) var(--primary-glow); */
+    /* background-color: var(--primary); */
+}
+
+.new-player-container {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+.new-player-container form {
+    flex-basis: 100%;
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.playercard-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding-top: 10px;
+}
+
+.scoreType {
+    min-width: 150px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background-color: var(--primary);
+    color: var(--text-main) !important;
+    font-size: 1.3rem;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+
+.stat-playercard-container-wrapper {
+    height: 100%;
+    overflow-y: scroll;
+    margin-inline: -10px;
+}
+
+.stat-playercard-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 520px;
+    padding-inline: 10px;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.opponent-scored {
+    display: grid;
+    text-align: center;
+    border-color: var(--danger);
+    color: var(--danger);
+    background-color: transparent;
+}
+
+.opponent-scored.selected {
+    border: none;
+    box-shadow: var(--box-shadow) var(--danger) !important;
+    background-color: var(--danger) !important;
+    color: var(--text-main);
+}
+
+.playercard {
+    gap: 10px;
+    padding-left: 6px;
+    font-size: 1.2rem;
+}
+
+.playercard span:nth-child(2) {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playercard span:first-of-type {
+    min-width: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 3px;
+    aspect-ratio: 1;
+    background-color: var(--primary);
+}
+
+.stat-playercard {
+    grid-template-columns: 100px var(--grid);
+}
+
+.stat-playercard div {
+    color: var(--green);
+}
+
+.stat-container-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.new-stat-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gender-icon.tick {
+    --color: var(--danger);
+    font-weight: 800;
+}
+
+.gender-icon.dom {
+    --color: var(--primary);
+}
+
+.gender-icon.dow {
+    --color: var(--pink);
+}
+
+.gender-icon-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-basis: 100%;
+}
+
+.gender-icon {
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    border: 2px solid var(--card-border);
+    transition: 0.2s;
+    cursor: pointer;
+    width: var(--element-height);
+    height: var(--element-height);
+    display: grid;
+    place-items: center;
+}
+
+.gender-icon svg {
+    width: 30px;
+}
+
+.gender-icon.selected {
+    background-color: var(--color);
+    box-shadow: var(--box-shadow) var(--color);
+    border-color: var(--color);
+}
+
+.stat-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+    padding: 10px;
+    margin-inline: -10px;
+}
+
+.stat {
+    background-color: var(--card-bg);
+    --size: 200px;
+    min-width: var(--size);
+    max-width: var(--size);
+    min-height: max-content;
+    text-align: center;
+    border-radius: 10px;
+    white-space: wrap;
+    cursor: pointer;
+    border: 2px solid var(--card-border);
+    transition: 0.2s;
+}
+
+.stat.ended h3 {
+    background-color: var(--card-border);
+}
+
+.stat h3 {
+    transition: 0.2s;
+    margin: 0;
+    height: var(--element-height);
+    padding-inline: 10px;
+    display: grid;
+    place-items: center;
+    background-color: var(--primary);
+    color: var(--text-main);
+    border-radius: 8px 8px 0 0;
+}
+
+.stat .score {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+#root:has(.live-stat) {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.live-stat {
+    max-width: 500px;
+    width: 100%;
+    margin-inline: auto;
+    margin-top: 10px;
+    z-index: 1;
+}
+
+table {
+    border-collapse: collapse;
+    color: var(--bg);
+    width: 100%;
+    color: var(--text-main);
+}
+
+thead {
+    color: var(--text-main);
+    position: sticky;
+    top: 0;
+}
+
+th {
+    background-color: var(--primary);
+}
+
+th:first-child {
+    text-align: right;
+    padding-left: 20px;
+}
+
+th:nth-child(2) {
+    text-align: left;
+    padding-left: 20px;
+}
+
+tr {
+    height: var(--element-height);
+    background-color: var(--card-bg);
+}
+
+tr:not(:last-child) td {
+    border-bottom: 2px solid var(--card-border);
+}
+
+
+td:nth-child(2) {
+    padding-left: 20px;
+}
+
+td:not(:nth-child(2)) {
+    text-align: center;
+}
+
+td:nth-child(1) {
+    text-align: right;
+}
+
+td:last-child,
+td:first-child {
+    font-weight: 800;
+}
+
+.confirm-btns-container {
+    display: flex;
+    gap: 10px;
+    max-width: 500px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.confirm-btns-container button {
+    width: 100%;
+    height: var(--element-height);
+    background-color: var(--bg-color);
+    margin-block: 10px;
+}
+
+.confirm-btns-container .ok-btn {
+    --bg-color: var(--green);
+}
+
+.confirm-btns-container .cancel-btn {
+    --bg-color: var(--danger)
+}
+
+.status-label {
+    margin-inline: auto;
+}
+
+.score-table-container {
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
+}
+
+.score-table-container div {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.score-table-container button {
+    --color: var(--danger);
+    background-color: var(--danger);
+    width: 100%;
+    height: var(--element-height);
+}
+
+.score-table-container table {
+    border-radius: 10px;
+    overflow: clip;
+    margin-bottom: 10px;
+}
+
+.score-table thead:nth-child(2) {
+    top: var(--element-height);
+}
+
+.score-table th,
+.score-table td {
+    padding: 0;
+    text-align: center;
+    font-weight: 800;
+}
+
+.score-table td,
+.score-table th {
+    width: 25%;
+    font-weight: 800;
+}
+
+.score-table tr:not(:last-child) {
+    border-bottom: 2px solid;
+    border-color: var(--card-border)
+}
+
+.score-table td:not(:last-child) {
+    border-right: 2px solid;
+    border-color: var(--card-border)
+}
+
+.score-table .grey {
+    color: var(--card-border);
+}
+
+.score-table button {
+    width: 100%;
+    margin-top: 10px;
+    background-color: var(--danger);
+    height: var(--element-height);
+}
+
+.player-stats-container table {
+    margin-bottom: 50px;
+}
+
+.player-stats-container td,
+.player-stats-container th {
+    width: 100px;
+    text-align: center;
+}
+
+.player-stats-container td {
+    font-weight: unset;
+}
+
+.player-stats-container .highlight,
+.player-stats-container td:nth-child(1) {
+    font-weight: 800;
+}
+
+@media (pointer: fine) {
+    .card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--box-shadow) var(--primary-glow);
+    }
+
+    .opponent-scored:hover {
+        background-color: var(--danger);
+        color: var(--text-main);
+        box-shadow: var(--box-shadow) var(--danger) !important;
+        border: 2px solid var(--danger);
+    }
+
+    .stat:hover {
+        box-shadow: var(--box-shadow) var(--primary);
+        border: 2px solid var(--primary)
+    }
+
+    .stat:hover h3 {
+        background-color: var(--primary);
+    }
+
+    .gender-icon:hover {
+        border-color: var(--color);
+        box-shadow: var(--box-shadow) var(--color);
+    }
+
+    button:hover:not(:disabled),
+    input:hover,
+    select:hover {
+        box-shadow: var(--box-shadow) var(--color);
+    }
+}

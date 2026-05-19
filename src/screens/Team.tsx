@@ -1,4 +1,4 @@
-import { arrayRemove, arrayUnion, collection, deleteDoc, doc, DocumentReference, getDoc, getDocs, onSnapshot, query, setDoc, updateDoc, where } from "firebase/firestore";
+import { arrayRemove, arrayUnion, collection, deleteDoc, doc, onSnapshot, setDoc, updateDoc } from "firebase/firestore";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router"
 import { db } from "../firebase";
@@ -25,7 +25,7 @@ export interface Stat {
     ended: boolean,
     opponent: string,
     scorers: { opponentScore: boolean, goal: number, assist: number }[],
-    isDOWstart: boolean,
+    isDOWstart?: boolean,
 }
 
 export const TeamScreen = () => {
@@ -35,7 +35,7 @@ export const TeamScreen = () => {
 
     const { state } = useLocation();
 
-    const [team, setTeam] = useState<Team>(state?.team ?? null)
+    const [team, _setTeam] = useState<Team>(state?.team ?? null)
     const [competitions, setCompetitions] = useState<Competition[]>([]);
     const [selectedCompetitionIdx, setSelectedCompetitionIdx] = useState<number>();
 
@@ -44,15 +44,15 @@ export const TeamScreen = () => {
 
     const [newCompetitionName, setNewCompetitionName] = useState('');
 
-    const [newNumber, setNewNumber] = useState();
+    const [newNumber, setNewNumber] = useState<number>();
     const [newPlayerName, setNewPlayerName] = useState('');
     const [newStatName, setNewStatName] = useState('');
 
     const [doGender, setDoGender] = useState(false);
     const [selectedDOW, setSelectedDow] = useState(true);
 
-    const newNumberRef = useRef(null);
-    const newNameRef = useRef(null);
+    const newNumberRef = useRef<HTMLInputElement | null>(null);
+    const newNameRef = useRef<HTMLInputElement | null>(null);
 
     const [stats, setStats] = useState<Stat[]>([]);
 
@@ -63,11 +63,6 @@ export const TeamScreen = () => {
 
     useEffect(() => {
         const teamID = searchParams.get('id');
-        async function fetch() {
-        }
-        if (!state) {
-            // fetch();
-        }
 
         if (userContext?.user?.uid) {
             const unsubscribeCompetitions = onSnapshot(collection(db, 'teams', team?.id ?? teamID, 'competitions'), snapshot => {
@@ -232,13 +227,13 @@ export const TeamScreen = () => {
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
-                                    if (userContext?.user?.uid) {
+                                    if (userContext?.user?.uid && selectedCompetitionIdx !== undefined) {
                                         updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id), {
                                             players: arrayUnion({ number: newNumber, name: newPlayerName }),
                                         });
                                     }
                                     setNewPlayerName('')
-                                    setNewNumber('');
+                                    setNewNumber(undefined);
                                     newNumberRef.current?.select();
                                 }}
                             >
@@ -265,7 +260,7 @@ export const TeamScreen = () => {
                                     onChange={(e) => setNewPlayerName(e.target.value)}
                                 />
                                 <button
-                                    disabled={(competitions[selectedCompetitionIdx]?.players?.find(p => p.number === newNumber)) ? true : false || !newNumber || newPlayerName === ''}
+                                    disabled={(competitions[selectedCompetitionIdx!]?.players?.find(p => p.number === newNumber)) ? true : false || !newNumber || newPlayerName === ''}
                                     type="submit">Hozzáadás</button>
                             </form>
                         }
@@ -275,13 +270,13 @@ export const TeamScreen = () => {
             <div
                 className="playercard-container"
             >
-                {competitions[selectedCompetitionIdx]?.players?.sort((a, b) => a.number - b.number)?.map((p, index) => (
+                {competitions[selectedCompetitionIdx!]?.players?.sort((a, b) => a.number - b.number)?.map((p, index) => (
                     <div
                         className={`card playercard ${addNewPlayer ? 'delete' : ''}`}
                         key={index}
                         onClick={() => {
                             if (addNewPlayer && userContext?.user?.uid) {
-                                updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id ?? '-1'), {
+                                updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx!]?.id ?? '-1'), {
                                     players: arrayRemove({ number: p.number, name: p.name })
                                 });
                             }
@@ -309,17 +304,18 @@ export const TeamScreen = () => {
                                 e.preventDefault();
                                 if (userContext?.user?.uid) {
                                     const newUID = uid();
-                                    let newObj = {
+                                    let newObj: Stat = {
                                         id: newUID,
                                         opponent: newStatName,
                                         scorers: [],
                                         modified: Date.now(),
+                                        ended: false,
                                     };
                                     if (doGender) {
                                         newObj['isDOWstart'] = selectedDOW ? true : false;
                                     }
-                                    setDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id, 'stats', newUID), newObj);
-                                    navigate(`/stat?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx]?.id}&statID=${newUID}`, { state: { stat: newObj, team: team, competitionId: competitions[selectedCompetitionIdx]?.id, players: competitions[selectedCompetitionIdx]?.players } })
+                                    setDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx!]?.id, 'stats', newUID), newObj);
+                                    navigate(`/stat?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx!]?.id}&statID=${newUID}`, { state: { stat: newObj, team: team, competitionId: competitions[selectedCompetitionIdx!]?.id, players: competitions[selectedCompetitionIdx!]?.players } })
                                 }
                             }}
                             className="new-stat-container">
@@ -372,7 +368,7 @@ export const TeamScreen = () => {
                         }).map((s, index) => (
                             <div key={index}
                                 onClick={() => {
-                                    navigate(`/stat?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx]?.id}&statID=${s.id}`, { state: { stat: s, team: team, competitionId: competitions[selectedCompetitionIdx]?.id, players: competitions[selectedCompetitionIdx]?.players } })
+                                    navigate(`/stat?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx!]?.id}&statID=${s.id}`, { state: { stat: s, team: team, competitionId: competitions[selectedCompetitionIdx!]?.id, players: competitions[selectedCompetitionIdx!]?.players } })
                                 }}
                                 className={`stat ${s.ended ? 'ended' : ''}`}
                             >
@@ -388,7 +384,7 @@ export const TeamScreen = () => {
                             </div>
                         ))}
                     </div>
-                    {competitions[selectedCompetitionIdx]?.players &&
+                    {competitions[selectedCompetitionIdx!]?.players &&
                         <>
                             <h1>Kanadai táblázat</h1>
                             <div
@@ -405,7 +401,7 @@ export const TeamScreen = () => {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {competitions[selectedCompetitionIdx]?.players?.sort((a, b) => (((assistsDic[b.number] ?? 0) + (goalsDic[b.number] ?? 0)) - ((assistsDic[a.number] ?? 0) + (goalsDic[a.number] ?? 0)))).map((p, index) => (
+                                        {competitions[selectedCompetitionIdx!]?.players?.sort((a, b) => (((assistsDic[b.number] ?? 0) + (goalsDic[b.number] ?? 0)) - ((assistsDic[a.number] ?? 0) + (goalsDic[a.number] ?? 0)))).map((p, index) => (
                                             <tr key={index}
                                                 onClick={() => {
                                                     navigate('/player', { state: { player: p, stats } });

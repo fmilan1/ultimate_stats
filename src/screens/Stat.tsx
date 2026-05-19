@@ -14,7 +14,7 @@ export const StatScreen = () => {
     const { state } = useLocation();
 
 
-    const [players, setPlayers] = useState<Player[]>(state?.players?.sort((a, b) => a.number - b.number) ?? []);
+    const [players, setPlayers] = useState<Player[]>(state?.players?.sort((a: Player, b: Player) => a.number - b.number) ?? []);
 
     const [goal, setGoal] = useState(-1);
     const [assist, setAssist] = useState(-1);
@@ -25,7 +25,7 @@ export const StatScreen = () => {
 
     const [showTable, setShowTable] = useState(false);
 
-    const [searchParams, setSearchParams] = useSearchParams();
+    const [searchParams, _setSearchParams] = useSearchParams();
 
     useEffect(() => {
         if (userContext?.user?.uid) {
@@ -40,7 +40,7 @@ export const StatScreen = () => {
                     });
 
                     const competitionSnap = await getDoc(doc(db, teamSnap.ref.path, 'competitions', competitionID));
-                    setPlayers(competitionSnap.get('players').sort((a, b) => a.name.localeCompare(b.name)));
+                    setPlayers(competitionSnap.get('players').sort((a: Player, b: Player) => a.name.localeCompare(b.name)));
                 }
             }
             if (!state) {

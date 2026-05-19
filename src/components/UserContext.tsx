@@ -22,7 +22,7 @@ export const UserProvider = (props: { children?: any }) => {
 
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
-    const [teams, setTeams] = useState([]);
+    const [teams, setTeams] = useState<Team[]>([]);
 
 
     useEffect(() => {

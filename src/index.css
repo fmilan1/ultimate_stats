@@ -130,6 +130,7 @@ input:focus {
 }
 
 .card {
+    max-width: 500px;
     --color: var(--primary);
     width: 100%;
     font-weight: 800;
@@ -162,7 +163,6 @@ input:focus {
 .playercard-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 3px;
     padding-top: 10px;
 }
@@ -381,18 +381,22 @@ thead {
     top: 0;
 }
 
-th {
-    background-color: var(--primary);
+.table-container th:nth-child(n+3) {
+    width: 15%;
 }
 
-th:first-child {
-    text-align: right;
-    padding-left: 20px;
-}
-
-th:nth-child(2) {
+.table-container th:nth-child(2),
+.table-container td:nth-child(2) {
     text-align: left;
     padding-left: 20px;
+}
+
+td {
+    text-align: center;
+}
+
+th {
+    background-color: var(--primary);
 }
 
 tr {
@@ -402,19 +406,6 @@ tr {
 
 tr:not(:last-child) td {
     border-bottom: 2px solid var(--card-border);
-}
-
-
-td:nth-child(2) {
-    padding-left: 20px;
-}
-
-td:not(:nth-child(2)) {
-    text-align: center;
-}
-
-td:nth-child(1) {
-    text-align: right;
 }
 
 td:last-child,
@@ -449,6 +440,14 @@ td:first-child {
     margin-inline: auto;
 }
 
+.table-container {
+    max-width: 500px;
+}
+
+.table-container td:first-child {
+    width: 50px;
+}
+
 .score-table-container {
     width: 100%;
     max-width: 500px;
@@ -473,7 +472,6 @@ td:first-child {
 .score-table th,
 .score-table td {
     padding: 0;
-    text-align: center;
     font-weight: 800;
 }
 
@@ -483,18 +481,9 @@ td:first-child {
     font-weight: 800;
 }
 
-.score-table tr:not(:last-child) {
-    border-bottom: 2px solid;
-    border-color: var(--card-border)
-}
-
-.score-table td:not(:last-child) {
+td:not(:last-child) {
     border-right: 2px solid;
     border-color: var(--card-border)
-}
-
-.score-table .grey {
-    color: var(--card-border);
 }
 
 .score-table button {
@@ -504,6 +493,11 @@ td:first-child {
     height: var(--element-height);
 }
 
+.player-stats-container {
+    margin-inline: auto;
+    max-width: 500px;
+}
+
 .player-stats-container table {
     margin-bottom: 50px;
 }
@@ -511,7 +505,6 @@ td:first-child {
 .player-stats-container td,
 .player-stats-container th {
     width: 100px;
-    text-align: center;
 }
 
 .player-stats-container td {

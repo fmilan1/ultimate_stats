@@ -76,7 +76,7 @@ export const StatScreen = () => {
                 }
                 <thead>
                     <tr>
-                        <th colSpan={2}>Állás</th>
+                        <th>Állás</th>
                         <th>Assziszt</th>
                         <th>Pont</th>
                     </tr>
@@ -88,8 +88,11 @@ export const StatScreen = () => {
                             <tr
                                 key={index}
                             >
-                                <td className={`${s.opponentScore && 'grey'}`}>{stat.scorers.filter((s1, index1) => !s1.opponentScore && index >= index1).length}</td>
-                                <td className={`${!s.opponentScore && 'grey'}`}>{stat.scorers.filter((s1, index1) => s1.opponentScore && index >= index1).length}</td>
+                                <td>
+                                    <span>{stat.scorers.filter((s1, index1) => !s1.opponentScore && index >= index1).length}</span>
+                                    :
+                                    <span>{stat.scorers.filter((s1, index1) => s1.opponentScore && index >= index1).length}</span>
+                                </td>
                                 {!s.opponentScore &&
                                     <>
                                         <td>{s.assist === s.goal ? 'C' : s.assist}</td>

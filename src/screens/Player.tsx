@@ -11,20 +11,22 @@ export const PlayerScreen = () => {
             className='player-stats-container'
         >
             <div
+            className="card playercard"
             >
-                <h1>{player.name}</h1>
-                <h1>#{player.number}</h1>
+                <span>{player.number}</span>
+                <span>{player.name}</span>
             </div>
             {stats.filter(s => s.scorers.find(s2 => s2.assist === player.number || s2.goal === player.number)).map((s, index) => (
                 <table
                     key={index}
+                    className="score-table-container"
                 >
                     <thead>
                         <tr>
                             <th colSpan={4}>{s.opponent}</th>
                         </tr>
                         <tr>
-                            <th colSpan={2}>Állás</th>
+                            <th>Állás</th>
                             <th>Assziszt</th>
                             <th>Pont</th>
                         </tr>
@@ -34,8 +36,11 @@ export const PlayerScreen = () => {
                             <tr
                                 key={index2}
                             >
-                                <td>{s.scorers.filter((sc, index1) => !sc.opponentScore && index2 >= index1).length}</td>
-                                <td>{s.scorers.filter((sc, index1) => sc.opponentScore && index2 >= index1).length}</td>
+                                <td>
+                                    {s.scorers.filter((sc, index1) => !sc.opponentScore && index2 >= index1).length}
+                                    :
+                                    {s.scorers.filter((sc, index1) => sc.opponentScore && index2 >= index1).length}
+                                </td>
                                 {s2.assist === s2.goal ?
                                     <td colSpan={2} className='highlight'>CALLAHAN</td>
                                     :
@@ -43,12 +48,12 @@ export const PlayerScreen = () => {
                                         <td
                                             className={`${s2.assist === player.number ? 'highlight' : ''} `}
                                         >
-                                            #{s2.assist}
+                                            {s2.assist}
                                         </td>
                                         <td
                                             className={`${s2.goal === player.number ? 'highlight' : ''}`}
                                         >
-                                            #{s2.goal}
+                                            {s2.goal}
                                         </td>
                                     </>
                                 }

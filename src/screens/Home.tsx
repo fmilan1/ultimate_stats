@@ -18,7 +18,9 @@ export const HomeScreen = () => {
     }, []);
 
     return (
-        <>
+        <div
+            className="maincontainer"
+        >
             <div>
                 {userContext?.user?.displayName}
             </div>
@@ -75,6 +77,6 @@ export const HomeScreen = () => {
                     >{team.name}</div>
                 ))}
             </div >
-        </>
+        </div>
     );
 }

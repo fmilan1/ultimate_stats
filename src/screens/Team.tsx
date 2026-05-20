@@ -152,7 +152,9 @@ export const TeamScreen = () => {
     if (!team) return <LoadingScreen />;
 
     return (
-        <div>
+        <div
+            className="maincontainer"
+        >
             <h1>
                 {team?.name}
             </h1>

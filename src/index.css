@@ -63,6 +63,12 @@ input[type=number] {
     appearance: textfield;
 }
 
+.maincontainer {
+    margin: auto;
+    width: 100%;
+    max-width: 500px;
+}
+
 select {
     max-width: 130px;
     overflow: hidden;

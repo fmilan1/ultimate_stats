@@ -381,14 +381,19 @@ thead {
     top: 0;
 }
 
-.table-container th:nth-child(n+3) {
-    width: 15%;
+.score-table-container thead {
+    /* top: calc(var(--element-height) + 10px) !important; */
 }
+
+.table-container th:nth-child(n+3) {
+    width: var(--element-height);
+}
+
 
 .table-container th:nth-child(2),
 .table-container td:nth-child(2) {
     text-align: left;
-    padding-left: 20px;
+    padding-inline: 20px;
 }
 
 td {
@@ -496,6 +501,11 @@ td:not(:last-child) {
 .player-stats-container {
     margin-inline: auto;
     max-width: 500px;
+}
+
+.player-stats-container .card {
+    margin-top: 10px;
+    z-index: 1;
 }
 
 .player-stats-container table {

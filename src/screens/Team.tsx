@@ -395,9 +395,9 @@ export const TeamScreen = () => {
                                         <tr>
                                             <th>#</th>
                                             <th>Név</th>
-                                            <th>Assziszt</th>
-                                            <th>Pont</th>
-                                            <th>Összesen</th>
+                                            <th>A</th>
+                                            <th>P</th>
+                                            <th>Ö</th>
                                         </tr>
                                     </thead>
                                     <tbody>

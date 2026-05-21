@@ -1,0 +1,14 @@
+{
+    "name": "Ultimate Stats",
+    "short_name": "Ultimate Stats",
+    "start_url": "/",
+    "display": "standalone",
+    "theme_color": "#3C3744",
+    "icons": [
+        {
+            "src": "./favicon.png",
+            "size": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

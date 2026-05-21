@@ -101,6 +101,7 @@ export const LiveScreen = () => {
                     <div className="score">
                         <GetScores stat={stats.find(s => s.id === statID)} />
                     </div>
+                    <span>{stats.find(s => s.id === statID)?.ended ? 'Vége' : 'Élő'}</span>
                 </div>
                 <div className="live-cards">
                     {stats.find(s => s.id === statID)?.scorers.reverse().map((sc, index) => (

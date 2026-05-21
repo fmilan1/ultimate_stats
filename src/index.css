@@ -628,6 +628,12 @@ td:not(:last-child) {
         box-shadow: var(--box-shadow) var(--color);
     }
 
+    .live-cards .card:hover {
+        border-color: var(--card-border);
+        box-shadow: none;
+        cursor: unset;
+    }
+
     .opponent-scored:hover {
         background-color: var(--danger);
         color: var(--text-main);

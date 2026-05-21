@@ -7,6 +7,8 @@ import { uid } from "uid";
 import DOM from '../assets/DOM.svg?react';
 import DOW from '../assets/DOW.svg?react';
 import { LoadingScreen } from "./Loading";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 interface Competition {
     id: string,
@@ -60,6 +62,8 @@ export const TeamScreen = () => {
     const [assistsDic, setAssistsDic] = useState<Record<number, number>>({});
 
     const [searchParams, _setSearchParams] = useSearchParams();
+
+    const [showShareCard, setShowShareCard] = useState(false);
 
     useEffect(() => {
         const teamID = searchParams.get('id');
@@ -158,31 +162,53 @@ export const TeamScreen = () => {
             <h1>
                 {team?.name}
             </h1>
-            <div
-                className='competition-select-container'
-            >
-                <span>Verseny:</span>
-                <select
-                    onChange={(e) => {
-                        setSelectedCompetitionIdx(parseInt(e.target.value));
-                        setAddNewPlayer(false);
-                    }}
-                    value={selectedCompetitionIdx}
+            <div className="row">
+                <div
+                    className='competition-select-container'
                 >
-                    <option value={'-1'}>+ Új verseny</option>
-                    {competitions.map((c, index) => (
-                        <option key={index} value={index}>{c.name}</option>
-                    ))}
-                </select>
-                {selectedCompetitionIdx !== undefined && selectedCompetitionIdx !== -1 &&
-                    <button
-                        className="danger"
-                        onClick={() => {
-                            deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
-                            setSelectedCompetitionIdx(-1);
+                    <span>Verseny:</span>
+                    <select
+                        onChange={(e) => {
+                            setSelectedCompetitionIdx(parseInt(e.target.value));
+                            setAddNewPlayer(false);
                         }}
-                    >Törlés</button>
-                }
+                        value={selectedCompetitionIdx}
+                    >
+                        <option value={'-1'}>+ Új verseny</option>
+                        {competitions.map((c, index) => (
+                            <option key={index} value={index}>{c.name}</option>
+                        ))}
+                    </select>
+                    {selectedCompetitionIdx !== undefined && selectedCompetitionIdx !== -1 &&
+                        <>
+
+                            <button
+                                className="danger"
+                                onClick={() => {
+                                    deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
+                                    setSelectedCompetitionIdx(-1);
+                                }}
+                            >Törlés</button>
+                            <div
+                                className={`icon ${showShareCard ? 'selected' : ''}`}
+                            >
+                                <FontAwesomeIcon
+                                    icon={faArrowUpFromBracket}
+                                    onClick={() => setShowShareCard(!showShareCard)}
+                                />
+                            </div>
+                            {showShareCard &&
+                                <div className="card share">
+                                    <span>{`${window.location.origin}/live?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx].id}`}</span>
+                                    <button onClick={() => {
+                                        navigator.clipboard.writeText(`${window.location.origin}/live?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx].id}`);
+                                        setShowShareCard(false);
+                                    }}>Másolás</button>
+                                </div>
+                            }
+                        </>
+                    }
+                </div>
             </div>
 
             {selectedCompetitionIdx === -1 &&
@@ -287,7 +313,7 @@ export const TeamScreen = () => {
                             }
                         }}
                     >
-                        <span>{p.number}</span>
+                        <span className="number">{p.number}</span>
                         <span>{p.name}</span>
                     </div>
                 ))}
@@ -324,7 +350,7 @@ export const TeamScreen = () => {
                             <div className="gender-icon-container">
                                 <h3>Gender követése</h3>
                                 <div
-                                    className={`gender-icon tick ${!doGender ? 'selected' : ''}`}
+                                    className={`gender-icon no ${!doGender ? 'selected' : ''}`}
                                     onClick={() => setDoGender(false)}
                                 >X</div>
                                 <div

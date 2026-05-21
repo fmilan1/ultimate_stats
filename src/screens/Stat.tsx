@@ -214,7 +214,7 @@ export const StatScreen = () => {
                                                 }
                                             }}
                                         >
-                                            <span>{p.number}</span>
+                                            <span className="number">{p.number}</span>
                                             <span>{p.name}</span>
                                             {(p.number === assist || p.number === goal) &&
                                                 <div

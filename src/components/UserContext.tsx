@@ -57,7 +57,6 @@ export const UserProvider = (props: { children?: any }) => {
     }, []);
 
     if (loading) return <LoadingScreen />
-    if (!loading && !user) return <LoginScreen />
 
     return (
         <UserContext.Provider value={{

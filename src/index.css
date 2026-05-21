@@ -398,7 +398,7 @@ input:focus {
     width: 30px;
 }
 
-.selected {
+.selected:not(.stat-playercard) {
     background-color: var(--color);
     box-shadow: var(--box-shadow) var(--color);
     border-color: var(--color);

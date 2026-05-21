@@ -2,7 +2,6 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth, db } from "../firebase";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
-import { LoginScreen } from "../screens/Login";
 import { LoadingScreen } from "../screens/Loading";
 
 export interface Team {

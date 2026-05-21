@@ -191,10 +191,10 @@ export const TeamScreen = () => {
                             >Törlés</button>
                             <div
                                 className={`icon ${showShareCard ? 'selected' : ''}`}
+                                onClick={() => setShowShareCard(!showShareCard)}
                             >
                                 <FontAwesomeIcon
                                     icon={faArrowUpFromBracket}
-                                    onClick={() => setShowShareCard(!showShareCard)}
                                 />
                             </div>
                             {showShareCard &&

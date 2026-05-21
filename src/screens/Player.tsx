@@ -11,9 +11,9 @@ export const PlayerScreen = () => {
             className='player-stats-container'
         >
             <div
-            className="card playercard"
+                className="card playercard"
             >
-                <span>{player.number}</span>
+                <span className="number">{player.number}</span>
                 <span>{player.name}</span>
             </div>
             {stats.filter(s => s.scorers.find(s2 => s2.assist === player.number || s2.goal === player.number)).map((s, index) => (

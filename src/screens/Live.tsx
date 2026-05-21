@@ -116,14 +116,20 @@ export const LiveScreen = () => {
                                             <div className="number">{sc.goal}</div>
                                             <div className="playername">{competition?.players.find(p => p.number === sc.goal)?.name}</div>
                                         </div>
-                                        <FontAwesomeIcon
-                                            className="arrow"
-                                            icon={faArrowUpLong}
-                                        />
-                                        <div className="card">
-                                            <div className="number">{sc.assist}</div>
-                                            <div className="playername">{competition?.players.find(p => p.number === sc.assist)?.name}</div>
-                                        </div>
+                                        {sc.assist !== sc.goal ?
+                                            <>
+                                                <FontAwesomeIcon
+                                                    className="arrow"
+                                                    icon={faArrowUpLong}
+                                                />
+                                                <div className="card">
+                                                    <div className="number">{sc.assist}</div>
+                                                    <div className="playername">{competition?.players.find(p => p.number === sc.assist)?.name}</div>
+                                                </div>
+                                            </>
+                                            :
+                                            'CALLAHAN'
+                                        }
                                     </>
                                 }
                             </div>

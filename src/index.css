@@ -82,6 +82,7 @@ svg {
     width: 100%;
     background-color: var(--bg);
     margin-right: 10px;
+    box-shadow: none !important;
 }
 
 /* Chrome, Safari, Edge, Opera */
@@ -707,9 +708,5 @@ td:not(:last-child) {
     .icon:hover {
         --color: var(--primary);
         box-shadow: var(--box-shadow) var(--color);
-    }
-
-    .share input {
-        box-shadow: none;
     }
 }

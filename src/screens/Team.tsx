@@ -182,12 +182,13 @@ export const TeamScreen = () => {
                     </select>
                     {selectedCompetitionIdx !== undefined && selectedCompetitionIdx !== -1 &&
                         <>
-
                             <button
                                 className="danger"
                                 onClick={() => {
-                                    deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
-                                    setSelectedCompetitionIdx(-1);
+                                    if (window.confirm(`Biztosan törölni szeretné a(z) ${competitions[selectedCompetitionIdx].name} versenyt?`)) {
+                                        deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx]?.id));
+                                        setSelectedCompetitionIdx(-1);
+                                    }
                                 }}
                             >Törlés</button>
                             <div
@@ -277,7 +278,7 @@ export const TeamScreen = () => {
                                     inputMode="numeric"
                                     min={0}
                                     max={99}
-                                    value={newNumber}
+                                    value={newNumber ?? ''}
                                     placeholder="37"
                                     onChange={(e) => setNewNumber(parseInt(e.target.value))}
                                     onKeyDown={(e) => {

@@ -42,18 +42,22 @@ export const PlayerScreen = () => {
                                     {s.scorers.filter((sc, index1) => sc.opponentScore && index2 >= index1).length}
                                 </td>
                                 {s2.assist === s2.goal ?
-                                    <td colSpan={2} className='highlight'>CALLAHAN</td>
+                                    <td colSpan={2}>
+                                        <div className="callahan">
+                                            CALLAHAN
+                                        </div>
+                                    </td>
                                     :
                                     <>
-                                        <td
-                                            className={`${s2.assist === player.number ? 'highlight' : ''} `}
-                                        >
-                                            {s2.assist}
+                                        <td>
+                                            <div className={`${player.number === s2.assist ? 'number' : ''}`}>
+                                                {s2.assist}
+                                            </div>
                                         </td>
-                                        <td
-                                            className={`${s2.goal === player.number ? 'highlight' : ''}`}
-                                        >
-                                            {s2.goal}
+                                        <td>
+                                            <div className={`${player.number === s2.goal ? 'number' : ''}`}>
+                                                {s2.goal}
+                                            </div>
                                         </td>
                                     </>
                                 }

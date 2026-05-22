@@ -119,7 +119,7 @@ export const StatScreen = () => {
                 <div
                     className="score-table-container"
                 >
-                    <div>
+                    <div className="row">
                         {!stat.ended &&
                             <button
                                 className="danger"

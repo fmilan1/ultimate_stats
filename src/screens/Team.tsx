@@ -272,7 +272,7 @@ export const TeamScreen = () => {
                                     min={0}
                                     max={99}
                                     value={newNumber}
-                                    placeholder="#37"
+                                    placeholder="37"
                                     onChange={(e) => setNewNumber(parseInt(e.target.value))}
                                     onKeyDown={(e) => {
                                         if (e.key === 'Enter') {
@@ -435,7 +435,11 @@ export const TeamScreen = () => {
                                                     navigate('/player', { state: { player: p, stats } });
                                                 }}
                                             >
-                                                <td>{p.number}</td>
+                                                <td>
+                                                    <div className="number">
+                                                        {p.number}
+                                                    </div>
+                                                </td>
                                                 <td>{p.name}</td>
                                                 <td>{assistsDic[p.number] ?? 0}</td>
                                                 <td>{goalsDic[p.number] ?? 0}</td>

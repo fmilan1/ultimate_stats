@@ -347,12 +347,11 @@ input:focus {
     display: grid;
     place-items: center;
     border-radius: 3px;
-    background-color: var(--color);
+    background-color: var(--primary);
 }
 
 .score-table-container .number,
 .score-table-container .callahan {
-    --color: var(--primary);
     margin: auto;
     font-weight: 800;
 }

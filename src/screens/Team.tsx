@@ -435,11 +435,7 @@ export const TeamScreen = () => {
                                                     navigate('/player', { state: { player: p, stats } });
                                                 }}
                                             >
-                                                <td>
-                                                    <div className="number">
-                                                        {p.number}
-                                                    </div>
-                                                </td>
+                                                <td>{p.number}</td>
                                                 <td>{p.name}</td>
                                                 <td>{assistsDic[p.number] ?? 0}</td>
                                                 <td>{goalsDic[p.number] ?? 0}</td>

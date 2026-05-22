@@ -542,10 +542,6 @@ tr {
     background-color: var(--card-bg);
 }
 
-tr:not(:last-child) td {
-    /* border-bottom: 2px solid var(--card-border); */
-}
-
 .confirm-btns-container {
     display: flex;
     gap: 10px;

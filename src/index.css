@@ -501,6 +501,10 @@ thead {
     width: var(--element-height) !important;
 }
 
+.table-container td:first-child,
+.table-container td:last-child {
+    font-weight: 800;
+}
 
 .table-container th:nth-child(2),
 .table-container td:nth-child(2) {

@@ -562,10 +562,12 @@ tr:not(:last-child) td {
 }
 
 .confirm-btns-container .ok-btn {
+    --color: var(--green);
     --bg-color: var(--green);
 }
 
 .confirm-btns-container .cancel-btn {
+    --color: var(--danger);
     --bg-color: var(--danger)
 }
 

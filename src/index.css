@@ -158,6 +158,10 @@ button {
     outline: none;
 }
 
+button {
+    background-color: var(--color);
+}
+
 input:focus {
     box-shadow: var(--box-shadow) var(--color);
 }
@@ -339,10 +343,10 @@ input:focus {
     position: relative;
 }
 
-.card.card.delete::after {
-    content: 'Törlés';
-    position: absolute;
-    right: 10px;
+.card.delete button {
+    --color: var(--danger);
+    /* background-color: var(--danger); */
+    margin-right: 5px;
 }
 
 .playercard span:nth-child(2) {
@@ -362,11 +366,12 @@ input:focus {
     display: grid;
     place-items: center;
     border-radius: 3px;
-    background-color: var(--primary);
+    background-color: var(--color);
 }
 
 .score-table-container .number,
 .score-table-container .callahan {
+    --color: var(--primary);
     margin: auto;
     font-weight: 800;
 }
@@ -458,6 +463,19 @@ input:focus {
     cursor: pointer;
     border: 2px solid var(--card-border);
     transition: 0.2s;
+}
+
+.stat .row h3 {
+    position: relative;
+    width: 100%;
+}
+
+.stat .row .icon {
+    color: var(--danger);
+    --color: var(--danger) !important;
+    border: none;
+    position: absolute;
+    right: 10px;
 }
 
 .stat.ended h3 {
@@ -708,5 +726,10 @@ td:not(:last-child) {
     .icon:hover {
         --color: var(--primary);
         box-shadow: var(--box-shadow) var(--color);
+    }
+
+    .stat .row .icon:hover {
+        background-color: var(--color);
+        color: var(--text-main);
     }
 }

@@ -8,7 +8,7 @@ import DOM from '../assets/DOM.svg?react';
 import DOW from '../assets/DOW.svg?react';
 import { LoadingScreen } from "./Loading";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faShareNodes } from "@fortawesome/free-solid-svg-icons";
+import { faShareNodes, faTrash, faXmark } from "@fortawesome/free-solid-svg-icons";
 
 interface Competition {
     id: string,
@@ -309,18 +309,24 @@ export const TeamScreen = () => {
                         className={`card playercard ${addNewPlayer ? 'delete' : ''}`}
                         key={index}
                         onClick={() => {
-                            if (addNewPlayer && userContext?.user?.uid) {
-                                updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx!]?.id ?? '-1'), {
-                                    players: arrayRemove({ number: p.number, name: p.name })
-                                });
-                            }
-                            else {
+                            if (!addNewPlayer) {
                                 navigate('/player', { state: { player: p, stats } });
                             }
                         }}
                     >
                         <span className="number">{p.number}</span>
                         <span>{p.name}</span>
+                        {addNewPlayer &&
+                            <button
+                                onClick={() => {
+                                    if (window.confirm(`Biztosan törölni szeretné #${p.number} ${p.name} játékost?`) && addNewPlayer && userContext?.user?.uid) {
+                                        updateDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx!]?.id ?? '-1'), {
+                                            players: arrayRemove({ number: p.number, name: p.name })
+                                        });
+                                    }
+                                }}
+                            >Törlés</button>
+                        }
                     </div>
                 ))}
             </div>
@@ -330,7 +336,7 @@ export const TeamScreen = () => {
                         className="stat-container-wrapper"
                     >
                         <h1>Jegyzőkönyvek</h1>
-                        <button onClick={() => setAddNewStat(!addNewStat)}>{!addNewStat ? 'Új' : 'Mégse'}</button>
+                        <button onClick={() => setAddNewStat(!addNewStat)}>{!addNewStat ? 'Szerkesztés' : 'Mégse'}</button>
                     </div>
                     {addNewStat &&
                         <form
@@ -358,25 +364,29 @@ export const TeamScreen = () => {
                                 <div
                                     className={`gender-icon no ${!doGender ? 'selected' : ''}`}
                                     onClick={() => setDoGender(false)}
-                                >X</div>
+                                >
+                                    <FontAwesomeIcon
+                                        icon={faXmark}
+                                    />
+                                </div>
                                 <div
                                     className={`gender-icon dow ${doGender && selectedDOW ? 'selected' : ''}`}
+                                    onClick={() => {
+                                        setDoGender(true);
+                                        setSelectedDow(true);
+                                    }}
                                 >
                                     <DOW
-                                        onClick={() => {
-                                            setDoGender(true);
-                                            setSelectedDow(true);
-                                        }}
                                     />
                                 </div>
                                 <div
                                     className={`gender-icon dom ${doGender && !selectedDOW ? 'selected' : ''}`}
+                                    onClick={() => {
+                                        setDoGender(true);
+                                        setSelectedDow(false);
+                                    }}
                                 >
                                     <DOM
-                                        onClick={() => {
-                                            setDoGender(true);
-                                            setSelectedDow(false);
-                                        }}
                                     />
                                 </div>
                             </div>
@@ -406,7 +416,25 @@ export const TeamScreen = () => {
                                 }}
                                 className={`stat ${s.ended ? 'ended' : ''}`}
                             >
-                                <h3>{s.opponent}</h3>
+                                <div className="row">
+                                    <h3>
+                                        {s.opponent}
+                                        {addNewStat &&
+                                            <div className="icon"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    if (window.confirm(`Biztosan törölni szeretné a(z) ${s.opponent} jegyzőkönyvet?`) && selectedCompetitionIdx !== undefined) {
+                                                        deleteDoc(doc(db, 'teams', team.id, 'competitions', competitions[selectedCompetitionIdx].id, 'stats', s.id));
+                                                    }
+                                                }}
+                                            >
+                                                <FontAwesomeIcon
+                                                    icon={faTrash}
+                                                />
+                                            </div>
+                                        }
+                                    </h3>
+                                </div>
                                 <div
                                     className="score"
                                 >

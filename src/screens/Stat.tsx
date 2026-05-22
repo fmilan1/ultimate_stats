@@ -123,12 +123,12 @@ export const StatScreen = () => {
                                 className="danger"
                                 onClick={() => {
                                     const competitionID = searchParams.get('competitionID');
-                                    if (userContext?.user && competitionID) {
+                                    if (window.confirm(`Biztosan lezárja a mérkőzést?`) && userContext?.user && competitionID) {
                                         updateDoc(doc(db, 'teams', team.id, 'competitions', competitionID, 'stats', stat.id), {
                                             ended: true,
                                         });
+                                        setShowTable(false);
                                     }
-                                    setShowTable(false);
                                 }}
                             >Mérkőzés lezárása</button>
                         }

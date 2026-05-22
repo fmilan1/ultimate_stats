@@ -8,7 +8,7 @@ import DOM from '../assets/DOM.svg?react';
 import DOW from '../assets/DOW.svg?react';
 import { LoadingScreen } from "./Loading";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowUpFromBracket } from "@fortawesome/free-solid-svg-icons";
+import { faShareNodes } from "@fortawesome/free-solid-svg-icons";
 
 interface Competition {
     id: string,
@@ -64,6 +64,7 @@ export const TeamScreen = () => {
     const [searchParams, _setSearchParams] = useSearchParams();
 
     const [showShareCard, setShowShareCard] = useState(false);
+    const shareInputRef = useRef<HTMLInputElement | null>(null);
 
     useEffect(() => {
         const teamID = searchParams.get('id');
@@ -194,12 +195,17 @@ export const TeamScreen = () => {
                                 onClick={() => setShowShareCard(!showShareCard)}
                             >
                                 <FontAwesomeIcon
-                                    icon={faArrowUpFromBracket}
+                                    icon={faShareNodes}
                                 />
                             </div>
                             {showShareCard &&
                                 <div className="card share">
-                                    <span>{`${window.location.origin}/live?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx].id}`}</span>
+                                    <input
+                                        ref={shareInputRef}
+                                        onClick={() => shareInputRef.current?.select()}
+                                        readOnly
+                                        value={`${window.location.origin}/live?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx].id}`}
+                                    />
                                     <button onClick={() => {
                                         navigator.clipboard.writeText(`${window.location.origin}/live?teamID=${team.id}&competitionID=${competitions[selectedCompetitionIdx].id}`);
                                         setShowShareCard(false);

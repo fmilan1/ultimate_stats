@@ -4,6 +4,8 @@ import { useNavigate } from "react-router";
 import { uid } from "uid";
 import { deleteDoc, doc, setDoc } from "firebase/firestore";
 import { db } from "../firebase";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 export const HomeScreen = () => {
 
@@ -21,8 +23,15 @@ export const HomeScreen = () => {
         <div
             className="maincontainer"
         >
-            <div>
-                {userContext?.user?.displayName}
+            <div className="user-card">
+                <div>
+                    {userContext?.user?.displayName}
+                </div>
+                <div className="icon">
+                    <FontAwesomeIcon
+                        icon={faRightFromBracket}
+                    />
+                </div>
             </div>
             <div
                 style={{

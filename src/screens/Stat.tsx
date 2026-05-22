@@ -105,8 +105,6 @@ export const StatScreen = () => {
                             </tr>
                         ))
 
-
-
                     }
                 </tbody>
             </table>

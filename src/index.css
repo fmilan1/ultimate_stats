@@ -77,17 +77,11 @@ svg {
     cursor: unset !important;
 }
 
-.share span {
+.share input {
+    border: none;
+    width: 100%;
     background-color: var(--bg);
     margin-right: 10px;
-    display: flex;
-    text-wrap: nowrap;
-    overflow-x: scroll;
-    align-self: stretch !important;
-    align-items: center;
-    margin-block: 5px;
-    padding-inline: 10px;
-    border-radius: 10px;
 }
 
 /* Chrome, Safari, Edge, Opera */
@@ -103,10 +97,20 @@ input[type=number] {
     appearance: textfield;
 }
 
+.login-container {
+    text-align: center;
+}
+
+.login-container button {
+    width: 100%;
+    font-size: 1.2rem;
+}
+
 .maincontainer {
     margin: auto;
     width: 100%;
     max-width: 500px;
+    margin-bottom: 50px;
 }
 
 .maincontainer .stats {
@@ -240,6 +244,15 @@ input:focus {
     align-items: center;
 }
 
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    width: max-content;
+    margin-top: 10px;
+}
+
 .new-player-container {
     display: flex;
     align-items: center;
@@ -297,6 +310,7 @@ input:focus {
 }
 
 .opponent-scored {
+    margin-top: 20px;
     padding: 0;
     display: grid;
     text-align: center;
@@ -686,8 +700,16 @@ td:not(:last-child) {
         cursor: pointer;
     }
 
+    .user-card .icon:hover {
+        --color: var(--danger);
+    }
+
     .icon:hover {
         --color: var(--primary);
-        box-shadow: var(--box-shadow) var(--primary);
+        box-shadow: var(--box-shadow) var(--color);
+    }
+
+    .share input {
+        box-shadow: none;
     }
 }
